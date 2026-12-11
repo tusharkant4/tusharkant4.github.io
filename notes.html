@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Physics Notes Library | Tusharkant Sahu</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #0b1120;
+    color: #e5e7eb;
+    line-height: 1.6;
+}
+
+header {
+    padding: 20px 8%;
+    border-bottom: 1px solid #263247;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h2 {
+    color: #60a5fa;
+}
+
+header a {
+    color: #cbd5e1;
+    text-decoration: none;
+}
+
+.container {
+    max-width: 1150px;
+    margin: auto;
+    padding: 45px 25px;
+}
+
+h1 {
+    font-size: 34px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #94a3b8;
+    margin-bottom: 30px;
+}
+
+.search {
+    width: 100%;
+    padding: 14px;
+    background: #141f33;
+    border: 1px solid #263247;
+    border-radius: 7px;
+    color: white;
+    font-size: 15px;
+    margin-bottom: 30px;
+}
+
+h2 {
+    color: #60a5fa;
+    margin: 30px 0 20px;
+}
+
+.subjects {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 18px;
+}
+
+.subject {
+    background: #141f33;
+    border: 1px solid #263247;
+    padding: 23px;
+    border-radius: 9px;
+    transition: 0.2s;
+}
+
+.subject:hover {
+    border-color: #60a5fa;
+    transform: translateY(-3px);
+}
+
+.subject h3 {
+    margin-bottom: 8px;
+    color: white;
+}
+
+.subject p {
+    font-size: 14px;
+    color: #94a3b8;
+}
+
+.subject button {
+    margin-top: 15px;
+    padding: 9px 15px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.viewer {
+    margin-top: 50px;
+    background: #141f33;
+    border: 1px solid #263247;
+    border-radius: 9px;
+    padding: 20px;
+}
+
+.viewer h2 {
+    margin-top: 0;
+}
+
+#pdfViewer {
+    width: 100%;
+    height: 700px;
+    border: none;
+    background: white;
+    border-radius: 5px;
+}
+
+#viewerMessage {
+    color: #94a3b8;
+    padding: 35px 10px;
+    text-align: center;
+}
+
+.download {
+    display: inline-block;
+    margin: 15px 0;
+    padding: 10px 18px;
+    background: #2563eb;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #64748b;
+    border-top: 1px solid #263247;
+}
+
+@media(max-width: 600px) {
+    h1 {
+        font-size: 27px;
+    }
+
+    #pdfViewer {
+        height: 500px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>Physics Library</h2>
+    <a href="index.html">← Back to Home</a>
+</header>
+
+<div class="container">
+
+    <h1>Physics Notes Library</h1>
+
+    <p class="subtitle">
+        An open collection of physics notes, lecture materials,
+        mathematical derivations and learning resources.
+    </p>
+
+    <input
+        type="text"
+        class="search"
+        id="search"
+        placeholder="Search subjects..."
+        oninput="searchSubjects()"
+    >
+
+    <h2>Browse by Subject</h2>
+
+    <div class="subjects">
+
+        <div class="subject">
+            <h3>Quantum Mechanics</h3>
+            <p>Quantum theory, operators, perturbation theory and angular momentum.</p>
+            <button onclick="showSubject('Quantum Mechanics')">Explore</button>
+        </div>
+
+        <div class="subject">
+            <h3>Mathematical Physics</h3>
+            <p>Linear algebra, tensors, Fourier analysis and differential equations.</p>
+            <button onclick="showSubject('Mathematical Physics')">Explore</button>
+        </div>
+
+        <div class="subject">
+            <h3>Solid State Physics</h3>
+            <p>Crystal structures, band theory, phonons and magnetism.</p>
+            <button onclick="showSubject('Solid State Physics')">Explore</button>
+        </div>
+
+        <div class="subject">
+            <h3>Condensed Matter Physics</h3>
+            <p>Many-body physics, Hubbard model and electronic correlations.</p>
+            <button onclick="showSubject('Condensed Matter Physics')">Explore</button>
+        </div>
+
+        <div class="subject">
+            <h3>Electronic Structure Theory</h3>
+            <p>Tight-binding models, Hartree-Fock theory and DFT.</p>
+            <button onclick="showSubject('Electronic Structure Theory')">Explore</button>
+        </div>
+
+        <div class="subject">
+            <h3>DFT & VASP</h3>
+            <p>First-principles calculations and computational tutorials.</p>
+            <button onclick="showSubject('DFT & VASP')">Explore</button>
+        </div>
+
+        <div class="subject">
+            <h3>Thermoelectricity</h3>
+            <p>Boltzmann transport, Landauer formalism and thermal transport.</p>
+            <button onclick="showSubject('Thermoelectricity')">Explore</button>
+        </div>
+
+        <div class="subject">
+            <h3>Quantum Materials</h3>
+            <p>Superconductivity, topological materials and quantum phenomena.</p>
+            <button onclick="showSubject('Quantum Materials')">Explore</button>
+        </div>
+
+    </div>
+
+    <div class="viewer" id="viewer">
+
+        <h2 id="pdfTitle">PDF Viewer</h2>
+
+        <p id="viewerMessage">
+            Select a subject to explore its available notes.
+        </p>
+
+        <iframe id="pdfViewer" hidden></iframe>
+
+        <br>
+
+        <a id="downloadPDF" class="download" hidden download>
+            Download PDF
+        </a>
+
+    </div>
+
+</div>
+
+<footer>
+    Open Physics Knowledge Library | Tusharkant Sahu
+</footer>
+
+<script>
+
+function showSubject(subject) {
+
+    document.getElementById("pdfTitle").textContent = subject;
+
+    document.getElementById("pdfViewer").hidden = true;
+
+    document.getElementById("viewerMessage").hidden = false;
+
+    document.getElementById("viewerMessage").textContent =
+        "No PDFs have been added to this subject yet. Check back soon!";
+
+    document.getElementById("downloadPDF").hidden = true;
+
+    document.getElementById("viewer").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+function openPDF(url, title) {
+
+    document.getElementById("pdfTitle").textContent = title;
+
+    const viewer = document.getElementById("pdfViewer");
+
+    viewer.src = url;
+    viewer.hidden = false;
+
+    document.getElementById("viewerMessage").hidden = true;
+
+    const download = document.getElementById("downloadPDF");
+
+    download.href = url;
+    download.hidden = false;
+
+    document.getElementById("viewer").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+function searchSubjects() {
+
+    let input = document.getElementById("search").value.toLowerCase();
+
+    let subjects = document.getElementsByClassName("subject");
+
+    for (let subject of subjects) {
+
+        let text = subject.innerText.toLowerCase();
+
+        subject.style.display =
+            text.includes(input) ? "" : "none";
+    }
+}
+
+</script>
+
+</body>
+</html>

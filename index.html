@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tusharkant Sahu | Physics Research</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #0b1120;
+            color: #e5e7eb;
+            line-height: 1.7;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 10%;
+            border-bottom: 1px solid #263247;
+            position: sticky;
+            top: 0;
+            background: #0b1120;
+        }
+
+        nav h2 {
+            color: #60a5fa;
+        }
+
+        nav a {
+            color: #cbd5e1;
+            text-decoration: none;
+            margin-left: 22px;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #60a5fa;
+        }
+
+        .container {
+            max-width: 1050px;
+            margin: auto;
+            padding: 70px 25px;
+        }
+
+        .hero {
+            padding: 100px 0 90px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            color: #ffffff;
+            margin-bottom: 15px;
+        }
+
+        .hero h3 {
+            color: #60a5fa;
+            font-size: 22px;
+            font-weight: 400;
+            margin-bottom: 25px;
+        }
+
+        .hero p {
+            max-width: 700px;
+            color: #aab7ca;
+            font-size: 17px;
+        }
+
+        .button {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 11px 24px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .button:hover {
+            background: #1d4ed8;
+        }
+
+        section {
+            border-top: 1px solid #263247;
+            padding: 65px 0;
+        }
+
+        section h2 {
+            font-size: 28px;
+            margin-bottom: 25px;
+            color: #60a5fa;
+        }
+
+        section p {
+            color: #aab7ca;
+            max-width: 850px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .card {
+            background: #141f33;
+            border: 1px solid #263247;
+            padding: 25px;
+            border-radius: 9px;
+        }
+
+        .card h3 {
+            color: #ffffff;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            font-size: 14px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            border-top: 1px solid #263247;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        @media(max-width: 650px) {
+            nav {
+                padding: 18px 5%;
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+
+            nav a {
+                margin-left: 0;
+                margin-right: 12px;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <h2>Tusharkant Sahu</h2>
+    <div>
+        <a href="#about">About</a>
+        <a href="#research">Research</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </div>
+</nav>
+
+<div class="container">
+
+    <div class="hero">
+        <h1>Tusharkant Sahu</h1>
+
+        <h3>Physics Researcher | Condensed Matter Physics</h3>
+
+        <p>
+            Welcome to my academic website. I am interested in understanding
+            the fundamental physics of quantum materials, electronic
+            structure, and transport phenomena using theoretical and
+            computational approaches.
+        </p>
+
+        <a href="#research" class="button">Explore My Research</a>
+    </div>
+
+    <section id="about">
+        <h2>About Me</h2>
+
+        <p>
+            I am a Physics researcher with interests in theoretical
+            condensed matter physics and computational materials science.
+            My academic interests include quantum mechanics, electronic
+            structure theory, density functional theory, and quantum
+            transport.
+        </p>
+    </section>
+
+    <section id="research">
+        <h2>Research Interests</h2>
+
+        <div class="grid">
+
+            <div class="card">
+                <h3>Electronic Structure</h3>
+                <p>
+                    Density Functional Theory (DFT), tight-binding
+                    models, Hubbard models, and electronic band structures.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Thermoelectricity</h3>
+                <p>
+                    Boltzmann transport theory, Seebeck coefficient,
+                    thermal transport, and electronic transport.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Quantum Materials</h3>
+                <p>
+                    Topological materials, superconductivity,
+                    correlated electrons, and emergent quantum phenomena.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Computational Physics</h3>
+                <p>
+                    First-principles calculations, VASP, phonon
+                    calculations, and computational materials modelling.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2>Research Projects</h2>
+
+        <div class="grid">
+
+            <div class="card">
+                <h3>Electronic Structure Calculations</h3>
+                <p>
+                    Exploring electronic properties of materials
+                    using first-principles computational methods.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Thermoelectric Materials</h3>
+                <p>
+                    Investigating electronic band structures and
+                    their influence on thermoelectric properties.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>Contact</h2>
+
+        <p>
+            For academic discussions, research collaborations,
+            and scientific correspondence, feel free to connect.
+        </p>
+
+        <p style="margin-top:20px;">
+            GitHub:
+            <a href="https://github.com/tusharkant4"
+               style="color:#60a5fa;">
+               github.com/tusharkant4
+            </a>
+        </p>
+    </section>
+
+</div>
+
+<footer>
+    © 2026 Tusharkant Sahu | Academic Website
+</footer>
+
+</body>
+</html>
